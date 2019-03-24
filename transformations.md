@@ -63,7 +63,9 @@ Displacement field `u` encodes the residual to apply to a point `x` to obtain it
 ### Control point cubic B-Spline parametrisation
 Control point parametrisation consists of a lattice of control point overlaied over the space of the reference image. The lattice is defined based on a regular spacing between control point along each axis. From the coefficients associated with each control point (2 in 2D and 3 in 3D), the deformation applied to each discrete coordinate (deformation field) are computed using the cubic B-Spline approach. To ensure that every voxel is supported by the cubic B-Spline parametrisation, one control point is added 'before' the image, and two are added after the image.
 
-The following image illustrate a grid of control point, in red, with a control point spacing of 3 units along the x- and y-axis. The reference image, in grey, is used to define the space in which the control point NifTI image is set. The voxel with index `[0, 0, 0]`, bottom-left, in the reference image, is aligned with the voxel of index `[1, 1, 1]` in the control point image.
+The following image illustrate a grid of control point, in red, with a control point spacing of 3 units along the x- and y-axis. The reference image, in blue, is used to define the space in which the control point NifTI image is set. The voxel with index `[0, 0, 0]`, bottom-left, in the reference image, is aligned with the voxel of index `[1, 1, 1]` in the control point image.
+
+![Overlay of a grid of control points illustration](./figures/grid_overlay_example.png)
 
 Control point parametrisations are the default output from the `reg_f3d` executable and can be read by `reg_transform`, `reg_resample`, `reg_jacobian` and `reg_average`.
 
