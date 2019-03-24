@@ -1,36 +1,22 @@
 # Overview
-NiftyReg is an open-source project developed mainly at University College London within the [Translational Imaging Group](http://cmictig.cs.ucl.ac.uk), [Centre for Medical Image Computing](http://www.ucl.ac.uk/cmic), [Department of Medical Physics and Biomedical Engineering](https://www.ucl.ac.uk/medphys).
+NiftyReg is a package for efficient medical image registration. It contains tools for rigid, affine and non-linear registration, as well as other related tools. 
 
-It contains tools for efficient medical image registration, rigid, affine and non-linear.
+The code is mostly written in C/C++ and some routines are also written in CUDA and OpenCL to take advantage of the compute associated with Graphic Processing Card for general purpose computing. [CMake](https://www.cmake.org) is used to build and install the source code.
 
-# Useful pages
+This project is currently mainly developed and supported by the [School of Biomedical Engineering and Imaging Sciences](https://www.kcl.ac.uk/bmeis) at [King's College London](https://www.kcl.ac.uk). Earlier developments were supported by [University College London](https://www.ucl.ac.uk), especially the [Centre of Medical Imaging Computing](https://www.ucl.ac.uk/cmic) in the [Department of Medical Physics and Biomedical Engineering](https://www.ucl.ac.uk/medphys).
+
+ 
+
+# Main pages
 
 [How to install NiftyReg](install)
 
-[List of executables TODO](executable)
+[List of executables](executable)
 
 [Examples TODO](example)
 
-[Nightly build - Dashboard](http://cdash.cmiclab.cs.ucl.ac.uk/index.php?project=NiftyReg)
+[Transformation formats](transformations)
 
-[Report an issue](https://cmiclab.cs.ucl.ac.uk/mmodat/niftyreg/issues) - Requires to create a cmiclab account.
+[Report an issue](https://github.com/KCL-BMEIS/niftyreg/issues).
 
-# Contributors (over the year and in no particular order)
-- Marc Modat
-- Benoit Presles
-- Pankaj Daga
-- Marta Ranzini
-- Michael Ebner
-- Jamie McClelland
-- Nicolas Toussaint
-- David Cash
-- Ivor Simpson
-- Thanasis Anthopoulos
-- Andrew Melbourne
-- M Jorge Cardoso
-- Marcel Van Herk
-- Gergely Zombori
-- Matt Clarkson
-- John Hipwell
-
-More details about commit can be found [here](https://www.openhub.net/p/niftyreg/contributors).
+[List of contributors](https://www.openhub.net/p/niftyreg/contributors) [External link].
