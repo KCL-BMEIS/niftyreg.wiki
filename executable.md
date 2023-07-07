@@ -1,20 +1,98 @@
 # Table of Content
 
-* [RegAladin](#regaladin)
-* [RegF3D](#regf3d)
-* [RegResample](#regresample)
-* [RegTransform](#regtransform)
-* [RegJacobian](#regjacobian)
-* [RegAverage](#regaverage)
-* [RegMeasure](#regmeasure)
-* [RegTools](#regtools)
-* [RegGPUInfo](#reggpuinfo)
+- [Table of Content](#table-of-content)
+- [RegAladin](#regaladin)
+- [RegF3D](#regf3d)
+- [RegResample](#regresample)
+- [RegTransform](#regtransform)
+- [RegJacobian](#regjacobian)
+- [RegAverage](#regaverage)
+- [RegMeasure](#regmeasure)
+- [RegTools](#regtools)
+- [RegGPUInfo](#reggpuinfo)
 
 # RegAladin
 
 Executable name `reg_aladin`
 
-Scope: Run pairwise rigid or affine registration
+Scope: Run pairwise rigid or affine registration. The approach relies on a block matching approach following the algorithm of [Ourselin et al.](https://doi.org/10.1016/S0262-8856(00)00052-4). The symmetric appoach is described in [Modat et al.](https://doi.org/10.1117/1.JMI.1.2.024003).
+
+As minimum requirement, a reference image $R$ and floating image $F$ in Nifti file format are to be specified, as follow:
+```bash
+reg_aladin -ref <input_ref_file> -flo <input_flo_file>
+```
+An affine transformation $A$ that maps a coordinate $x$ in the reference image to a position $x'$ in the floating image, such that $x \circ A = x'$. The transformation can then be used to resampling the floating image $F$ into the space of the reference image $R$ so that $F \circ A$ and $R$ are aligned in voxel space. By default, the affine matrix will be save in the current working directory as `outputAffine.txt` and the deformed floating image as `outputResult.nii.gz`. Those filenames can be specified by the user using the flag `-aff` and `-res` respectively.
+
+Using the flag `-help` can be used to list all the available options without running any registration.
+
+The list of option is:
+
+`-ref <filename>` This is mandatory flag used to specify the reference image in Nifti format. Note that reference can also be called Fixed or Target in the litterature.
+
+`-flo <filename>` This is mandatory flag used to specify the floating image in Nifti format. Note that floating can also be called Moving or Source in the litterature.
+
+`-noSym` By default, the symmetric version of the algorithm is used by default.  The symmetric version ensures that the output transformation is not impacted by the input image order. Internally, it optimise the transformation from $R$ to $F$ and from $F$ to $R$ concurrently while ensuring both transformations are the inverse of each other. Use this flag to disable it.
+
+`-rigOnly` Use this flag to run a rigid registration only. By default, an initiale rigid step is used before an affine transformation is optimised.
+
+`-affDirect` Use this flag to directly optimize a 12 DoF affine. By default a rigid step is optimise prior to running an affine transformation.
+
+`-aff <filename>` Filename which contains the output affine transformation. The matrix is simply stored as a 4-by-4 matrix in a text file. The default value is `outputAffine.txt`. More information about how the transformation is used can be found on the [transformation page](transformations).
+
+`-inaff <filename>` This flag is used to specify an affine transformation to initialise the current optimisation. By default, the geometrical centre of the images are aligned.
+
+`-rmask <filename>` This flag is used to specify a mask in the reference image space. The mask should have the same dimension as the reference image. The input reference image will not be multiply by the mask to avoid creating a strong contrast at the boundary but instead only voxel within the foreground of the mask will be considered for the optimisation. All values different from 0 will be considered as foreground.
+
+`-fmask <filename>` This flag is used to specify a mask in the floating image space. The mask should have the same dimension as the floating image. All values different from 0 will be considered as foreground. This mask is only used when the symmetric scheme is used.
+
+`-res <filename>` Filename of the resampled image. The input floating image is resampled in the space of the reference image given the obtained transformation. Cubic interpolation is used. If not specified, the value is set to  `outputResult.nii.gz` and is saved in the current working directory.
+
+`-maxit <int>` This corresponds to the maximal number of iterations of the trimmed least square approach to perform per level. The default value is `5`.
+
+`-ln <int>` Number of levels to use to in the pyramidal coarse-to-fine approach. By default, this value is set to `3`. This corresponds to first optimising the transformation on a twice-downsampled by a ratio of 2 images, then on images downsampled one and finally on the original input sizes. In the downsampled process, the resolution is floored at 32 pixels along each axis.
+
+`-lp <int>` Number of levels to use to run the registration once the image pyramids have been created. The default value is set to the number of level set by `-ln`. For example, if one specifies `-ln 3 -lp 2`, only the first lower resolution of the pyramids will be used for optimisation and the last level (full resolution) will be skipped.
+
+`-smooR <float>` Apply an Gaussian kernel smoothing to the reference image. The specified value corresponds to the standard deviation in mm of the Gaussian kernel to apply. If a negative value is specified, the Gaussian kernel standard deviation is specified in voxel rather than mm. The default value is `0`.
+
+`-smooF <float>` Apply an Gaussian kernel smoothing to the floating image. The specified value corresponds to the standard deviation in mm of the Gaussian kernel to apply. If a negative value is specified, the Gaussian kernel standard deviation is specified in voxel rather than mm. The default value is `0`.
+
+`-refLowThr <float>` A threshold is applied to the reference image. All values below the specified value are set to the threshold value. By default, no threshold is applied.
+
+`-refUpThr <float>` An upper threshold is applied to the reference image. All values above the specified value are set to the threshold value. By default, no threshold is applied.
+
+`-floLowThr <float>` A threshold is applied to the floating image. All values below the specified value are set to the threshold value. By default, no threshold is applied.
+
+`-floUpThr <float>` An upper threshold is applied to the floating image. All values above the specified value are set to the threshold value. By default, no threshold is applied.
+
+`-pad <float>` Specified the padding value to use during the resampling. By default `NaN` is used and the padded values are thus ignored during the optimisation.
+
+`-nac` Specify to use the nifti header origin to initialise the transformation, in other words, the transformation is initialise with an identity matrix. nac stands for non-aligned-centres. Aligning the geometrical centres of the image is otherwise the default behaviour.
+
+`-comm` Use the input masks centre of mass to initialise the transformation. comm stands for centre-of-mass-masks. Aligning the geometrical centres of the image is otherwise the default behaviour.
+
+`-comi` Use the input images centre of mass to initialise the transformation. comm stands for centre-of-mass-images. Aligning the geometrical centres of the image is otherwise the default behaviour.
+
+`-interp` Interpolation order to use internally during the optimisation to resample the floating image. By default, linear interpolation is used.
+
+`-iso` Makes the floating and reference images isotropic as a pre-processing step. The deafult behaviour is to use the input image resolutions.
+
+`-pv <int>` Percentage of blocks to use in the optimisation scheme. The default value is `50`. The blocks are selected based on the standard deviation of their intensities. The blocks with the highest standard deviation are used.
+
+`-pi <int>` Percentage of blocks to consider as inlier in the least-trimmed-sequare optimisation scheme. The default value is `50`.
+
+`-speeeeed` Only consider one block every two blocks along each axis. As a result, only 1/4 of the blocks are used in 2D and 1/8 in 3D. By default, all blocks are used.
+
+`-platf <uint>` Specified the platform to use to run the program. Options are 0, 1 and 2 for CPU, CUDA, OpenCL respectively. By default, the CPU platform is used. Note that the code requires to be compiled with USE_CUDA and USE_OPENCL set to ON during the cmake configuration to use those platforms. 
+
+`-gpuid <uint>` When using a GPU paltform, CUDA or OpenCL, this is used to specified The index of the GPU which should be used. Please run `reg_gpuinfo` first to get platform information and their corresponding ids
+
+`-omp <int>` Number of thread to use with OpenMP. By default, all available cores are used.
+
+`-voff` Turns verbose off. By default, some information will be printed in the standard output stream.
+
+`--version` Print the version of the executable and exit.
+ 
 
 # RegF3D
 
