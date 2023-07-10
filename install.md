@@ -17,7 +17,7 @@
  
 * Compiler.
  * Using MacOS, you can install XCode, downloadable from [this page](https://developer.apple.com/support/xcode/). Note that in order to take advantage of OpenMP, gcc will also have to be installed. One popular way to install it is to use [homebrew](https://brew.sh).
- * For windows, Visual Studio 2008, 2010 or [2013](https://www.microsoft.com/en-gb/download/details.aspx?id=44914) has to be installed. OpenMP here requires the [professional](https://www.microsoft.com/en-gb/download/details.aspx?id=44916) version.  
+ * For windows, [Visual Studio](https://visualstudio.microsoft.com/) can be used.
 
 <br>
 
@@ -27,18 +27,14 @@
 
 ## Download the source
 
-The source files can be downloaded from the [SourceForge project page](https://sourceforge.net/projects/niftyreg/files/).
+The source files can be downloaded from the [Github project page](https://github.com/KCL-BMEIS/niftyreg).
 
-Alternatively the source files can be downloaded using [git](https://git-scm.com) from [this repository](https://cmiclab.cs.ucl.ac.uk/mmodat/niftyreg) using:
+`git clone https://github.com/KCL-BMEIS/niftyreg.git niftyreg`
 
-`git clone git://git.code.sf.net/p/niftyreg/git niftyreg`
+or 
 
-or [that one](https://sourceforge.net/p/niftyreg/git/ci/master/tree/) with the following command:
+`git clone git@github.com:KCL-BMEIS/niftyreg.git niftyreg`
 
-`git clone git@cmiclab.cs.ucl.ac.uk:mmodat/niftyreg.git niftyreg`
-
-
-Note that the [cmiclab](https://cmiclab.cs.ucl.ac.uk/mmodat/niftyreg) repository is the main repository while the [sourceforge](https://sourceforge.net/p/niftyreg/git/ci/master/tree/) only contains the master branch.
 
 ## Compile and install the source on Windows
 
