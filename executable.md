@@ -129,7 +129,7 @@ The list of option is:
 
 `-tensor` Force the last six timepoints of the floating image to be considered as a tensor with the timepoints corresponding to XX, XY, YY, XZ, YZ, ZZ. By default, all timepoints are considered independently as scalar.
 
-`-psf` Perform the resampling in two steps to resample an image to a lower resolution by taking into account the point spread function. By default this is not used.
+`-psf` Perform the resampling in two steps to resample an image to a lower resolution by taking into account the point spread function. By default this is not used. More information about the implementation can be found in [Cardoso, M.J., Modat, M., Vercauteren, T., Ourselin, S. (2015). Scale Factor Point Spread Function Matching: Beyond Aliasing in Image Resampling. In: Navab, N., Hornegger, J., Wells, W., Frangi, A. (eds) Medical Image Computing and Computer-Assisted Intervention -- MICCAI 2015. MICCAI 2015. Lecture Notes in Computer Science(), vol 9350. Springer, Cham.](https://doi.org/10.1007/978-3-319-24571-3_81) and on the version available [on arxiv](https://arxiv.org/abs/2101.06440).
 
 `-psf_alg <0/1>` Specify the type of algorithm used when estimating the point spread function. It can take the value 0 or 1, with 0: Minimise the matrix metric (0) and the determinant (1). By default, the method 0 is used.
 
